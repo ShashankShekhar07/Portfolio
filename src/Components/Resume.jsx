@@ -7,7 +7,7 @@ import './Resume.css';
 import resumeFile from './Resume2.pdf';  
 
 const Resume = () => {
-  const driveUrl = 'https://drive.google.com/file/d/1ZbF1k6S7IwSKJQ2fLvKVurY9gUTE1KLu/view?usp=sharing'; 
+  const driveUrl = 'https://drive.google.com/file/d/1IOPGAqIkEUAg2bM-13FiWJ2wus2karNJ/view?usp=sharing'; 
 
   return (
     <div className="resume-container">
