@@ -1,98 +1,91 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { SiLeetcode, SiCodechef, SiCodeforces } from 'react-icons/si';
-import { Tooltip } from 'react-tooltip';
-import 'react-tooltip/dist/react-tooltip.css';
-import './CodingProfiles.css';
+import { FiArrowUpRight } from 'react-icons/fi';
+import Section, { Reveal } from './Section';
+import codingProfilesData from '../Data/codingProfilesData';
 
-const profiles = [
-  {
-    platform: 'LeetCode',
-    icon: <SiLeetcode />,
-    username: 'shanky74022',
-    stats: {
-      Max_Rating: 1984,
-      Current_Rating: 1984,
-      Problems_Solved: 790,      
-    },
-    link: 'https://leetcode.com/shanky74022',
-    color: '#FFA116',
-  },
-  {
-    platform: 'Codeforces',
-    icon: <SiCodeforces />,
-    username: 'shashank74022',
-    stats: {
-      Rank: 'Pupil',
-      Max_Rating: 1389,
-      Current_Rating: 1389,
-      Problems_Solved: 499,
-    },
-    link: 'https://codeforces.com/profile/shashank74022',
-    color: '#1F8ACB',
-  },
-  {
-    platform: 'CodeChef',
-    icon: <SiCodechef />,
-    username: 'shashank8979',
-    stats: {
-      Rating: 1621,
-      Stars: '3⭐',
-      Problems_Solved: '149',
-    },
-    link: 'https://www.codechef.com/users/shashank8979',
-    color: 'brown',
-  },
-];
+const fmt = (n) => n.toLocaleString('en-IN');
 
-const CodingProfiles = () => {
+export default function CodingProfiles() {
+  const total = codingProfilesData.reduce((s, p) => s + p.solved, 0);
+  // Round down to a clean "1600+" style number
+  const shown = total >= 100 ? Math.floor(total / 100) * 100 : total;
+
   return (
-    <div className="coding-profiles-container">
-      <motion.h1 
-        className="text-4xl font-bold text-center mb-10"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        Coding Profiles
-      </motion.h1>
-      
-      <div className="profiles-grid">
-        {profiles.map((profile, index) => (
-          <motion.div
-            key={profile.platform}
-            className="profile-card"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.2 }}
-            whileHover={{ scale: 1.05 }}
-          >
-            <a 
-              href={profile.link}
+    <Section
+      id="coding"
+      eyebrow="Competitive programming"
+      title="Coding profiles"
+      subtitle="Consistent problem solving across platforms keeps my data-structures and algorithms instincts sharp."
+    >
+      <Reveal className="card cp-summary">
+        <div>
+          <div className="cp-total">
+            {fmt(shown)}
+            <span>+</span>
+          </div>
+          <div className="cp-total-label">problems solved across platforms</div>
+        </div>
+        <div>
+          <div className="cp-bar" role="img" aria-label="Share of problems solved by platform">
+            {codingProfilesData.map((p) => (
+              <div key={p.platform} style={{ width: `${(p.solved / total) * 100}%`, background: p.color }} />
+            ))}
+          </div>
+          <div className="cp-legend">
+            {codingProfilesData.map((p) => (
+              <span key={p.platform}>
+                <i style={{ background: p.color }} /> {p.platform} · {fmt(p.solved)}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+
+      <div className="cp-grid">
+        {codingProfilesData.map(({ platform, icon: Icon, username, rank, rating, maxRating, solved, link, color }, i) => (
+          <Reveal key={platform} delay={i * 0.08}>
+            <a
+              href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="profile-link"
-              data-tooltip-id={`tooltip-${index}`}
-              style={{ color: profile.color }}
+              className="card cp-card"
+              style={{ '--brand': color }}
+              aria-label={`${platform} profile: ${username}`}
             >
-              <div className="profile-icon">
-                {profile.icon}
+              <div className="cp-head">
+                <span className="cp-icon">
+                  <Icon aria-hidden="true" />
+                </span>
+                <div>
+                  <div className="cp-platform">{platform}</div>
+                  <div className="cp-user">@{username}</div>
+                </div>
               </div>
-              <h2 className="profile-platform">{profile.platform}</h2>
-              <div className="profile-stats">
-                {Object.entries(profile.stats).map(([key, value]) => (
-                  <p key={key} className="stat-item">
-                    {key.replace(/_/g, ' ')}: <span>{value}</span>
-                  </p>
-                ))}
+
+              <div className="cp-rating">
+                <span className="cp-rating-num">{rating}</span>
+                <span className="cp-rank">{rank}</span>
               </div>
+              <div className="cp-rating-label">Contest rating</div>
+
+              <dl className="cp-stats">
+                <div>
+                  <dt>Max rating</dt>
+                  <dd>{maxRating}</dd>
+                </div>
+                <div>
+                  <dt>Problems solved</dt>
+                  <dd>{fmt(solved)}+</dd>
+                </div>
+              </dl>
+
+              <span className="cp-link">
+                View profile <FiArrowUpRight />
+              </span>
             </a>
-            <Tooltip id={`tooltip-${index}`} place="top" content={`Click to view ${profile.platform} profile`} />
-          </motion.div>
+          </Reveal>
         ))}
       </div>
-    </div>
+    </Section>
   );
-};
-
-export default CodingProfiles;
+}
