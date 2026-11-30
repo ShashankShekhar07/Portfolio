@@ -1,21 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>Shashank Shekhar · Software Developer</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Shashank Shekhar is an AI Native Software Developer at Accenture and a CSE graduate of IIIT Jabalpur, building backend systems, Salesforce apps and full-stack products."
     />
+    <meta name="author" content="Shashank Shekhar" />
+    <meta name="theme-color" content="#08090d" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Shashank's portfolio</title>
+
+    <!-- Social share preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shashank Shekhar · Software Developer" />
+    <meta property="og:description" content="Backend, Salesforce and full-stack developer. Experience, projects, coding profiles and resume." />
+    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before first paint (prevents a flash) -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #08090d; }
+      html[data-theme='light'] { background: #f7f7f5; }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to view this site.</noscript>
     <div id="root"></div>
   </body>
 </html>

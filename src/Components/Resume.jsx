@@ -1,60 +1,52 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaDownload, FaGoogleDrive } from 'react-icons/fa';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { FiDownload, FiExternalLink, FiArrowLeft } from 'react-icons/fi';
 import { Worker, Viewer } from '@react-pdf-viewer/core';
 import '@react-pdf-viewer/core/lib/styles/index.css';
-import './Resume.css';
-import resumeFile from './Resume2.pdf';  
+import profile from '../Data/profile';
 
-const Resume = () => {
-  const driveUrl = 'https://drive.google.com/file/d/1IOPGAqIkEUAg2bM-13FiWJ2wus2karNJ/view?usp=sharing'; 
+// Must match the installed pdfjs-dist version (see package.json).
+const WORKER_URL = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+export default function Resume() {
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    document.title = `Resume · ${profile.name}`;
+    return () => {
+      document.title = `${profile.name} · Software Developer`;
+    };
+  }, []);
 
   return (
-    <div className="resume-container">
-      <motion.div 
-        className="resume-header"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h1>My Resume</h1>
-        <div className="resume-actions">
-          <motion.a
-            href={resumeFile}
-            download="ShashankShekhar_Resume.pdf"
-            className="download-button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <FaDownload /> Download PDF
-          </motion.a>
-          <motion.a
-            href={driveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="drive-button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <FaGoogleDrive /> View on Drive
-          </motion.a>
+    <main id="main" className="resume-page">
+      <div className="container">
+        <Link to="/" className="back-link">
+          <FiArrowLeft /> Back to home
+        </Link>
+        <div className="resume-head">
+          <div>
+            <p className="eyebrow">Resume</p>
+            <h1 className="section-title">{profile.name}</h1>
+          </div>
+          <div className="resume-actions">
+            <a href={profile.resumeUrl} download={profile.resumeFileName} className="btn btn-primary">
+              <FiDownload /> Download PDF
+            </a>
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <FiExternalLink /> Open in new tab
+            </a>
+          </div>
         </div>
-      </motion.div>
 
-      <motion.div 
-        className="resume-viewer"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-      >
-        <div className="pdf-viewer-wrapper">
-          <Worker workerUrl={`https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js`}>
-            <Viewer fileUrl={resumeFile} />  {/* ✅ Passing the imported file as URL */}
+        <div className="card resume-viewer">
+          <Worker workerUrl={WORKER_URL}>
+            <Viewer
+              fileUrl={profile.resumeUrl}
+              renderLoader={() => <div className="resume-loading">Loading resume…</div>}
+            />
           </Worker>
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </main>
   );
-};
-
-export default Resume;
+}
